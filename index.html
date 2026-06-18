@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Cup of Beer 2026 — Results So Far</title>
+<style>
+  :root {
+    --green: #0b6e4f;
+    --green-d: #084d37;
+    --teal: #0e6e6e;
+    --gold: #f0c419;
+    --gold-d: #c9a227;
+    --ink: #14181c;
+    --paper: #f3efe6;
+    --card: #ffffff;
+    --line: #e3ddcf;
+    --muted: #6b7178;
+    --win: #1f9d57;
+    --out: #b3382c;
+    --foam: #fff7e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    position: relative;
+    background:
+      radial-gradient(1200px 400px at 80% -10%, rgba(240,196,25,0.30), transparent 60%),
+      linear-gradient(135deg, #0b6e4f 0%, #0e5a6e 55%, #0e4f6e 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+  header::after {
+    content: "🍺🏆🍺🏆🍺🏆🍺🏆🍺🏆🍺🏆🍺🏆🍺🏆🍺🏆🍺🏆";
+    position: absolute; left: 0; right: 0; bottom: -6px;
+    font-size: 1.1rem; opacity: 0.12; letter-spacing: 6px; white-space: nowrap;
+  }
+  header .trophy { font-size: 3rem; display: block; margin-bottom: 6px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25)); }
+  header h1 { font-size: clamp(1.6rem, 5vw, 2.5rem); letter-spacing: 0.5px; font-weight: 800; }
+  header .yr { color: var(--gold); }
+  header .sub {
+    margin: 12px auto 0; font-size: 1rem; color: #e7e2d3; max-width: 660px;
+  }
+  .progresspill {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 18px; padding: 7px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.3px;
+  }
+  .progresspill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(240,196,25,0.25); }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 8px 18px 56px; }
+
+  .section-h {
+    display: flex; align-items: center; gap: 12px;
+    margin: 44px 0 18px;
+  }
+  .section-h h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.3px; }
+  .section-h .em { font-size: 1.5rem; }
+  .section-h .rule { flex: 1; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%); }
+
+  /* ---------- group cards ---------- */
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 22px; }
+  .group {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 4px 14px rgba(20,24,28,0.06);
+  }
+  .group.upcoming { opacity: 0.96; }
+  .group > .gh {
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-d) 100%);
+    color: #fff; padding: 13px 18px;
+  }
+  .group.upcoming > .gh { background: linear-gradient(135deg, #6b7178 0%, #4c5157 100%); }
+  .group > .gh .gname { font-size: 1.1rem; font-weight: 800; }
+  .group > .gh .gtag { font-size: 0.72rem; opacity: 0.85; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+  .group > .gh .gstate {
+    font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+    background: var(--gold); color: #3a2e00; padding: 4px 9px; border-radius: 999px;
+  }
+  .group.upcoming > .gh .gstate { background: rgba(255,255,255,0.22); color: #fff; }
+
+  table.stand { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table.stand th, table.stand td { padding: 11px 7px; text-align: center; }
+  table.stand .judge-col { width: 30px; }
+  table.stand thead th {
+    background: var(--foam); color: var(--muted); font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.4px; border-bottom: 2px solid var(--line); font-weight: 700;
+  }
+  table.stand th.team, table.stand td.team { text-align: left; padding-left: 14px; }
+  table.stand td.pos { font-weight: 800; color: var(--muted); width: 26px; }
+  table.stand td.team .flag { font-size: 1.1rem; margin-right: 6px; }
+  table.stand td.team .nat { font-weight: 800; }
+  table.stand td.team .beer { display: block; font-size: 0.76rem; color: var(--muted); margin-left: 23px; }
+  table.stand td.total { font-weight: 800; font-size: 1.05rem; }
+  table.stand tbody tr { border-bottom: 1px solid #f1ede3; }
+  table.stand tbody tr.qual { background: linear-gradient(90deg, rgba(31,157,87,0.12), rgba(31,157,87,0.02)); }
+  table.stand tbody tr.qual td.pos { color: var(--win); }
+  table.stand .tieflag { font-size: 0.62rem; font-weight: 800; color: var(--gold-d); display: block; }
+  .qbadge {
+    display: inline-block; margin-left: 6px; font-size: 0.6rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 6px; border-radius: 5px;
+    background: var(--win); color: #fff; vertical-align: middle;
+  }
+  .judge-th { font-size: 0.66rem !important; }
+
+  .tiebox {
+    margin: 0 14px 14px; padding: 11px 14px; border-radius: 10px;
+    background: var(--foam); border: 1px solid #efe2b0; font-size: 0.82rem; color: #5d5326;
+  }
+  .tiebox b { color: #7a5b00; }
+  .upcoming-body { padding: 26px 18px 30px; text-align: center; color: var(--muted); }
+  .upcoming-body .big { font-size: 2rem; display: block; margin-bottom: 8px; }
+  .upcoming-body .slots { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; }
+  .upcoming-body .slot {
+    border: 1.5px dashed var(--line); border-radius: 9px; padding: 9px; font-weight: 700;
+    color: #a9a99c; letter-spacing: 1px;
+  }
+
+  /* ---------- bracket ---------- */
+  .bracket-wrap { overflow-x: auto; padding-bottom: 8px; }
+  .bracket {
+    display: flex; gap: 26px; min-width: 760px; align-items: stretch;
+    padding: 6px 2px;
+  }
+  .round { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 14px; }
+  .round-label { text-align: center; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--muted); margin-bottom: 4px; }
+  .tie {
+    background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+    box-shadow: 0 2px 8px rgba(20,24,28,0.05); overflow: hidden;
+  }
+  .tie .slot {
+    display: flex; align-items: center; gap: 8px; padding: 9px 11px; font-size: 0.86rem;
+    border-bottom: 1px solid #f1ede3;
+  }
+  .tie .slot:last-child { border-bottom: none; }
+  .tie .slot .flag { font-size: 1rem; }
+  .tie .slot .seed {
+    font-size: 0.62rem; font-weight: 800; color: var(--muted); background: var(--foam);
+    border-radius: 5px; padding: 1px 5px; min-width: 24px; text-align: center;
+  }
+  .tie .slot.known .nm { font-weight: 800; }
+  .tie .slot.tbd { color: #b3b1a4; font-style: italic; }
+  .tie .slot.tbd .seed { background: #f0ede4; }
+  .final-tie { border: 2px solid var(--gold); box-shadow: 0 4px 18px rgba(240,196,25,0.25); }
+  .champ {
+    text-align: center; padding: 14px; font-weight: 800; color: var(--gold-d);
+    background: var(--foam);
+  }
+  .champ .cup { font-size: 1.6rem; display: block; }
+
+  /* ---------- dossier cards ---------- */
+  .dossiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .beerc {
+    background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+    overflow: hidden; box-shadow: 0 3px 12px rgba(20,24,28,0.06);
+    display: flex; flex-direction: column;
+  }
+  .beerc .bc-top {
+    padding: 14px 16px 12px; color: #fff; position: relative;
+    background: linear-gradient(135deg, #4c5157, #2f3338);
+  }
+  .beerc.gold-c .bc-top { background: linear-gradient(135deg, #f0c419, #c9920a); color: #3a2e00; }
+  .beerc.silver-c .bc-top { background: linear-gradient(135deg, #b9c0c7, #899099); }
+  .beerc.bronze-c .bc-top { background: linear-gradient(135deg, #cd8c52, #a5662f); }
+  .beerc .medal { position: absolute; top: 10px; right: 12px; font-size: 1.5rem; }
+  .beerc .flag-lg { font-size: 1.7rem; }
+  .beerc .nat-lg { font-weight: 800; font-size: 1.12rem; margin-top: 2px; }
+  .beerc .beer-lg { font-size: 0.85rem; opacity: 0.92; }
+  .beerc .scoreline {
+    display: flex; align-items: baseline; gap: 8px; padding: 11px 16px 6px;
+    border-bottom: 1px solid #f1ede3;
+  }
+  .beerc .scoreline .pts { font-size: 1.5rem; font-weight: 800; color: var(--green); }
+  .beerc .scoreline .pts small { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+  .beerc .scoreline .verdict {
+    margin-left: auto; font-size: 0.66rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.5px; padding: 3px 8px; border-radius: 999px;
+  }
+  .beerc .verdict.adv { background: rgba(31,157,87,0.15); color: var(--win); }
+  .beerc .verdict.elim { background: rgba(179,56,44,0.12); color: var(--out); }
+  .quotes { padding: 10px 14px 16px; display: flex; flex-direction: column; gap: 7px; }
+  .quote {
+    font-size: 0.86rem; color: #353b41; background: var(--foam);
+    border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; padding: 6px 11px;
+  }
+  .quote::before { content: "“"; color: var(--gold-d); font-weight: 800; }
+  .quote::after { content: "”"; color: var(--gold-d); font-weight: 800; }
+  .beerc .desc {
+    padding: 12px 16px 4px; font-size: 0.85rem; color: #454b51; line-height: 1.45;
+  }
+  .beerc .desc .style {
+    display: block; width: fit-content; font-size: 0.64rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.5px; color: var(--green);
+    background: rgba(11,110,79,0.08); border-radius: 5px; padding: 3px 8px; margin-bottom: 9px;
+  }
+  .beerc .qlabel {
+    padding: 12px 16px 2px; font-size: 0.66rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--muted);
+  }
+  .beerc .readmore {
+    margin: 6px 16px 16px; display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.8rem; font-weight: 700; color: var(--green); text-decoration: none;
+    border-bottom: 1.5px solid rgba(11,110,79,0.3); align-self: flex-start;
+  }
+  .beerc .readmore:hover { border-bottom-color: var(--green); }
+
+  /* ---------- panels / misc ---------- */
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 22px; box-shadow: 0 3px 12px rgba(20,24,28,0.05);
+  }
+  .panel.note { border-left: 5px solid var(--gold); font-size: 0.93rem; }
+  .panel.note strong { color: var(--green); }
+  .qualstrip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .qchip {
+    display: flex; align-items: center; gap: 8px; background: var(--foam);
+    border: 1px solid #efe2b0; border-radius: 999px; padding: 8px 15px; font-weight: 700;
+  }
+  .qchip .flag { font-size: 1.2rem; }
+  .qchip .from { font-size: 0.68rem; color: var(--gold-d); font-weight: 800; }
+  .judges { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
+  .judges b { color: var(--ink); }
+
+  footer {
+    text-align: center; font-size: 0.8rem; color: #8a8577;
+    padding: 30px 16px 44px; max-width: 760px; margin: 0 auto;
+  }
+  footer a { color: var(--green); }
+
+  @media (max-width: 520px) {
+    table.stand td.team .beer { margin-left: 0; }
+    .section-h h2 { font-size: 1.25rem; }
+  }
+  @media print {
+    header { background: var(--green) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .group, .beerc, .panel, .tie { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="trophy">🏆🍺</span>
+  <h1>World Cup of Beer <span class="yr">2026</span></h1>
+  <p class="sub">Blind-tasted lagers, scored 1–10 by five judges. Group winners and runners-up
+  march to the knockout bracket. Real flags, real opinions, real bitterness.</p>
+  <div class="progresspill"><span class="dot"></span> Results so far · Groups A &amp; B played · Groups C &amp; D still to be poured</div>
+</header>
+
+<main>
+
+  <!-- ===================== GROUP STAGE ===================== -->
+  <div class="section-h">
+    <span class="em">🥂</span><h2>Group Stage</h2><span class="rule"></span>
+  </div>
+
+  <div class="panel note" style="margin-bottom:22px;">
+    <strong>The format.</strong> Four groups of four. Each beer is poured blind and every judge
+    scores it 1–10; the scores are summed. The <strong>top two of every group advance</strong> to a
+    knockout bracket of eight. Ties on total points are broken by <strong>rank-sum</strong> — each
+    judge's 1st-to-4th ranking of that group, lowest total wins.
+    <div class="judges">Judging panel: <b>Nyssa</b> · <b>Michael</b> · <b>Jennifer</b> · <b>Neil</b> · <b>Niko</b></div>
+  </div>
+
+  <div class="groups">
+
+    <!-- GROUP A -->
+    <div class="group">
+      <div class="gh">
+        <div><div class="gname">Group A</div><div class="gtag">4 beers · played</div></div>
+        <div class="gstate">Final</div>
+      </div>
+      <table class="stand">
+        <thead>
+          <tr>
+            <th></th><th class="team">Beer</th>
+            <th class="judge-th">Ny</th><th class="judge-th">Mi</th><th class="judge-th">Je</th><th class="judge-th">Ne</th><th class="judge-th">Ni</th>
+            <th>Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="qual">
+            <td class="pos">1</td>
+            <td class="team"><span class="flag">🇧🇪</span><span class="nat">Belgium</span><span class="qbadge">Q</span><span class="beer">Bavik Super Pils</span></td>
+            <td>9</td><td>8</td><td>7</td><td>8</td><td>9</td><td class="total">41</td>
+          </tr>
+          <tr class="qual">
+            <td class="pos">2</td>
+            <td class="team"><span class="flag">🇹🇷</span><span class="nat">Turkey</span><span class="qbadge">Q</span><span class="beer">Efes Pilsner</span></td>
+            <td>5</td><td>9</td><td>7</td><td>7</td><td>4</td><td class="total">32</td>
+          </tr>
+          <tr>
+            <td class="pos">3</td>
+            <td class="team"><span class="flag">🇨🇿</span><span class="nat">Czechia</span><span class="beer">Pilsner Urquell</span></td>
+            <td>6</td><td>8</td><td>5</td><td>5</td><td>8</td><td class="total">32</td>
+          </tr>
+          <tr>
+            <td class="pos">4</td>
+            <td class="team"><span class="flag">🇰🇷</span><span class="nat">S. Korea</span><span class="beer">OB Premier</span></td>
+            <td>5</td><td>7</td><td>6</td><td>4</td><td>6</td><td class="total">28</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tiebox">
+        <b>Tiebreaker:</b> Turkey and Czechia both finished on <b>32</b>. On rank-sum, Turkey
+        scored <b>11</b> vs Czechia's <b>12</b> (lower is better) — <b>Turkey takes 2nd</b> and the
+        last qualifying spot. Heartbreak for the original pilsner.
+      </div>
+    </div>
+
+    <!-- GROUP B -->
+    <div class="group">
+      <div class="gh">
+        <div><div class="gname">Group B</div><div class="gtag">4 beers · played</div></div>
+        <div class="gstate">Final</div>
+      </div>
+      <table class="stand">
+        <thead>
+          <tr>
+            <th></th><th class="team">Beer</th>
+            <th class="judge-th">Ny</th><th class="judge-th">Mi</th><th class="judge-th">Je</th><th class="judge-th">Ne</th><th class="judge-th">Ni</th>
+            <th>Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="qual">
+            <td class="pos">1</td>
+            <td class="team"><span class="flag">🇦🇹</span><span class="nat">Austria</span><span class="qbadge">Q</span><span class="beer">Stiegl</span></td>
+            <td>5</td><td>8</td><td>6</td><td>9</td><td>7</td><td class="total">35</td>
+          </tr>
+          <tr class="qual">
+            <td class="pos">2</td>
+            <td class="team"><span class="flag">🇪🇸</span><span class="nat">Spain</span><span class="qbadge">Q</span><span class="beer">Mahou</span></td>
+            <td>6</td><td>8</td><td>6</td><td>7</td><td>8</td><td class="total">35</td>
+          </tr>
+          <tr>
+            <td class="pos">3</td>
+            <td class="team"><span class="flag">🇫🇷</span><span class="nat">France</span><span class="beer">Kronenburg 1664</span></td>
+            <td>4</td><td>6</td><td>5</td><td>8</td><td>9</td><td class="total">32</td>
+          </tr>
+          <tr>
+            <td class="pos">4</td>
+            <td class="team"><span class="flag">🇵🇹</span><span class="nat">Portugal</span><span class="beer">Republica La Tuya</span></td>
+            <td>7</td><td>4</td><td>4</td><td>5</td><td>6</td><td class="total">26</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tiebox">
+        <b>Top billing on ranks:</b> Austria and Spain tied on <b>35</b> points <em>and</em> on
+        rank-sum (<b>9 each</b>). Broken by first-place rankings — <b>Austria was ranked #1 by three
+        judges to Spain's two</b>, so Austria takes the group; Spain is runner-up. Both advance.
+      </div>
+    </div>
+
+    <!-- GROUP C -->
+    <div class="group upcoming">
+      <div class="gh">
+        <div><div class="gname">Group C</div><div class="gtag">to be tasted</div></div>
+        <div class="gstate">Upcoming</div>
+      </div>
+      <div class="upcoming-body">
+        <span class="big">🍺❓</span>
+        Four lagers, still chilling.
+        <div class="slots">
+          <div class="slot">· · ·</div><div class="slot">· · ·</div>
+          <div class="slot">· · ·</div><div class="slot">· · ·</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP D -->
+    <div class="group upcoming">
+      <div class="gh">
+        <div><div class="gname">Group D</div><div class="gtag">to be tasted</div></div>
+        <div class="gstate">Upcoming</div>
+      </div>
+      <div class="upcoming-body">
+        <span class="big">🍺❓</span>
+        Four lagers, still chilling.
+        <div class="slots">
+          <div class="slot">· · ·</div><div class="slot">· · ·</div>
+          <div class="slot">· · ·</div><div class="slot">· · ·</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== QUALIFIED ===================== -->
+  <div class="section-h">
+    <span class="em">✅</span><h2>Through to the Knockouts</h2><span class="rule"></span>
+  </div>
+  <div class="panel">
+    <p style="font-size:0.93rem;color:var(--muted);margin-bottom:6px;">
+      Four of the eight knockout berths are filled. Groups C &amp; D will supply the other four.</p>
+    <div class="qualstrip">
+      <span class="qchip"><span class="flag">🇧🇪</span> Belgium <span class="from">A · winners · 41</span></span>
+      <span class="qchip"><span class="flag">🇹🇷</span> Turkey <span class="from">A · runners-up · 32</span></span>
+      <span class="qchip"><span class="flag">🇦🇹</span> Austria <span class="from">B · winners · 35</span></span>
+      <span class="qchip"><span class="flag">🇪🇸</span> Spain <span class="from">B · runners-up · 35</span></span>
+    </div>
+  </div>
+
+  <!-- ===================== BRACKET ===================== -->
+  <div class="section-h">
+    <span class="em">🗺️</span><h2>Knockout Bracket</h2><span class="rule"></span>
+  </div>
+  <div class="panel" style="padding-bottom:10px;">
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">
+      Eight-team bracket. A-side qualifiers are seeded; C &amp; D slots fill once those groups are poured.</p>
+    <div class="bracket-wrap">
+      <div class="bracket">
+
+        <!-- Quarterfinals -->
+        <div class="round">
+          <div class="round-label">Quarterfinals</div>
+          <div class="tie">
+            <div class="slot known"><span class="seed">A1</span><span class="flag">🇧🇪</span><span class="nm">Belgium</span></div>
+            <div class="slot known"><span class="seed">B2</span><span class="flag">🇪🇸</span><span class="nm">Spain</span></div>
+          </div>
+          <div class="tie">
+            <div class="slot tbd"><span class="seed">C1</span><span class="nm">Group C winner</span></div>
+            <div class="slot tbd"><span class="seed">D2</span><span class="nm">Group D runner-up</span></div>
+          </div>
+          <div class="tie">
+            <div class="slot known"><span class="seed">B1</span><span class="flag">🇦🇹</span><span class="nm">Austria</span></div>
+            <div class="slot known"><span class="seed">A2</span><span class="flag">🇹🇷</span><span class="nm">Turkey</span></div>
+          </div>
+          <div class="tie">
+            <div class="slot tbd"><span class="seed">D1</span><span class="nm">Group D winner</span></div>
+            <div class="slot tbd"><span class="seed">C2</span><span class="nm">Group C runner-up</span></div>
+          </div>
+        </div>
+
+        <!-- Semifinals -->
+        <div class="round">
+          <div class="round-label">Semifinals</div>
+          <div class="tie">
+            <div class="slot tbd"><span class="seed">QF1</span><span class="nm">TBD</span></div>
+            <div class="slot tbd"><span class="seed">QF2</span><span class="nm">TBD</span></div>
+          </div>
+          <div class="tie">
+            <div class="slot tbd"><span class="seed">QF3</span><span class="nm">TBD</span></div>
+            <div class="slot tbd"><span class="seed">QF4</span><span class="nm">TBD</span></div>
+          </div>
+        </div>
+
+        <!-- Final -->
+        <div class="round">
+          <div class="round-label">Final</div>
+          <div class="tie final-tie">
+            <div class="slot tbd"><span class="seed">SF1</span><span class="nm">TBD</span></div>
+            <div class="slot tbd"><span class="seed">SF2</span><span class="nm">TBD</span></div>
+            <div class="champ"><span class="cup">🏆</span>Champion beer</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;">
+      Standard cross-group pairing (A1·B2, C1·D2, B1·A2, D1·C2). The two all-decided
+      quarterfinals are <b>Belgium (A1) v Spain (B2)</b> and <b>Austria (B1) v Turkey (A2)</b>;
+      C &amp; D fill the rest.</p>
+  </div>
+
+  <!-- ===================== TASTING NOTES ===================== -->
+  <div class="section-h">
+    <span class="em">🗣️</span><h2>The Tasting Notes</h2><span class="rule"></span>
+  </div>
+
+  <div class="dossiers">
+
+    <!-- Belgium - Group A winner -->
+    <div class="beerc gold-c">
+      <div class="bc-top">
+        <span class="medal">🥇</span>
+        <span class="flag-lg">🇧🇪</span>
+        <div class="nat-lg">Belgium</div>
+        <div class="beer-lg">Bavik Super Pils</div>
+      </div>
+      <div class="scoreline"><span class="pts">41 <small>pts</small></span><span class="verdict adv">Group A winner</span></div>
+      <div class="desc"><span class="style">Belgian Pilsner · 5.2%</span>
+        An unpasteurized pils from family brewer <b>De Brabandere</b> in Bavikhove, brewed to its
+        1894 recipe and hopped only with aroma hops — hence the soft, round bitterness the table
+        loved. The runaway winner of the whole tournament so far.</div>
+      <div class="qlabel">Tasting notes</div>
+      <div class="quotes">
+        <span class="quote">bitter finish, wheat profile</span>
+        <span class="quote">balanced bitterness</span>
+        <span class="quote">floral + fruity</span>
+        <span class="quote">bring me a pint</span>
+        <span class="quote">not spicy</span>
+      </div>
+      <a class="readmore" href="https://www.brouwerijdebrabandere.be/en/brands/bavik-super-pils" target="_blank" rel="noopener">Read more →</a>
+    </div>
+
+    <!-- Austria - Group B winner -->
+    <div class="beerc gold-c">
+      <div class="bc-top">
+        <span class="medal">🥇</span>
+        <span class="flag-lg">🇦🇹</span>
+        <div class="nat-lg">Austria</div>
+        <div class="beer-lg">Stiegl (Goldbräu)</div>
+      </div>
+      <div class="scoreline"><span class="pts">35 <small>pts</small></span><span class="verdict adv">Group B winner</span></div>
+      <div class="desc"><span class="style">Helles Lager · Salzburg</span>
+        Stiegl Goldbräu, the hometown lager of Salzburg, from Austria's largest private brewery —
+        founded in <b>1492</b>. Malty, dry and crisp; took the group on a first-place-votes
+        tiebreak over Spain.</div>
+      <div class="qlabel">Tasting notes</div>
+      <div class="quotes">
+        <span class="quote">excellent</span>
+        <span class="quote">damn straight</span>
+        <span class="quote">malty, bitter, dry</span>
+        <span class="quote">world of grain and water</span>
+        <span class="quote">pretty classic</span>
+      </div>
+      <a class="readmore" href="https://en.wikipedia.org/wiki/Stiegl" target="_blank" rel="noopener">Read more →</a>
+    </div>
+
+    <!-- Turkey - Group A runner-up -->
+    <div class="beerc silver-c">
+      <div class="bc-top">
+        <span class="medal">🥈</span>
+        <span class="flag-lg">🇹🇷</span>
+        <div class="nat-lg">Turkey</div>
+        <div class="beer-lg">Efes Pilsen</div>
+      </div>
+      <div class="scoreline"><span class="pts">32 <small>pts</small></span><span class="verdict adv">A runner-up · tiebreak</span></div>
+      <div class="desc"><span class="style">Pale Lager · ~5%</span>
+        Turkey's flagship pale lager from <b>Anadolu Efes</b> (est. 1969), one of Europe's largest
+        brewers. Edged Czechia for the last knockout spot on rank-sum (11 to 12).</div>
+      <div class="qlabel">Tasting notes</div>
+      <div class="quotes">
+        <span class="quote">light juicy</span>
+        <span class="quote">excellent</span>
+        <span class="quote">pretty dense for such a light beer</span>
+        <span class="quote">an absolute ride</span>
+      </div>
+      <a class="readmore" href="https://en.wikipedia.org/wiki/Efes_Pilsener" target="_blank" rel="noopener">Read more →</a>
+    </div>
+
+    <!-- Spain - Group B runner-up -->
+    <div class="beerc silver-c">
+      <div class="bc-top">
+        <span class="medal">🥈</span>
+        <span class="flag-lg">🇪🇸</span>
+        <div class="nat-lg">Spain</div>
+        <div class="beer-lg">Mahou</div>
+      </div>
+      <div class="scoreline"><span class="pts">35 <small>pts</small></span><span class="verdict adv">B runner-up · tiebreak</span></div>
+      <div class="desc"><span class="style">Pale Lager · Madrid</span>
+        Madrid's hometown lager from <b>Mahou-San Miguel</b>, Spain's biggest brewer (est. 1890) —
+        the classic <em>caña</em>-bar pour. Tied Austria on points and ranks; through as runner-up.</div>
+      <div class="qlabel">Tasting notes</div>
+      <div class="quotes">
+        <span class="quote">refreshing but is this NA?</span>
+        <span class="quote">appreciate the added bitterness</span>
+        <span class="quote">moreish</span>
+      </div>
+      <a class="readmore" href="https://en.wikipedia.org/wiki/Mahou-San_Miguel_Group" target="_blank" rel="noopener">Read more →</a>
+    </div>
+
+    <!-- Czechia - eliminated on tiebreak -->
+    <div class="beerc">
+      <div class="bc-top">
+        <span class="flag-lg">🇨🇿</span>
+        <div class="nat-lg">Czechia</div>
+        <div class="beer-lg">Pilsner Urquell</div>
+      </div>
+      <div class="scoreline"><span class="pts">32 <small>pts</small></span><span class="verdict elim">Out · lost tiebreak</span></div>
+      <div class="desc"><span class="style">Czech Pilsner · 4.4%</span>
+        The <b>original</b> pale lager — brewed in Plzeň since 1842, the beer the entire pilsner
+        style is named after. Same 32 points as Turkey, but lost the rank-sum 12 to 11. Cruel.</div>
+      <div class="qlabel">Tasting notes</div>
+      <div class="quotes">
+        <span class="quote">archetype of beer</span>
+        <span class="quote">v. beery</span>
+        <span class="quote">bitter a/f</span>
+        <span class="quote">would suck not cold</span>
+        <span class="quote">sweetbitter</span>
+      </div>
+      <a class="readmore" href="https://en.wikipedia.org/wiki/Pilsner_Urquell" target="_blank" rel="noopener">Read more →</a>
+    </div>
+
+    <!-- France - eliminated 3rd -->
+    <div class="beerc">
+      <div class="bc-top">
+        <span class="flag-lg">🇫🇷</span>
+        <div class="nat-lg">France</div>
+        <div class="beer-lg">Kronenburg 1664</div>
+      </div>
+      <div class="scoreline"><span class="pts">32 <small>pts</small></span><span class="verdict elim">Out · 3rd</span></div>
+      <div class="desc"><span class="style">Pale Lager · Alsace</span>
+        France's best-selling premium lager, brewed in Alsace; the "1664" is the
+        <b>Kronenbourg</b> brewery's founding year. Polarizing — Niko's top score, Nyssa's bottom.</div>
+      <div class="qlabel">Tasting notes</div>
+      <div class="quotes">
+        <span class="quote">patio pounder</span>
+        <span class="quote">perfect balance</span>
+        <span class="quote">slightly bitter juice</span>
+        <span class="quote">like, it's fine?</span>
+      </div>
+      <a class="readmore" href="https://en.wikipedia.org/wiki/Kronenbourg_Brewery" target="_blank" rel="noopener">Read more →</a>
+    </div>
+
+    <!-- South Korea - eliminated 4th -->
+    <div class="beerc">
+      <div class="bc-top">
+        <span class="flag-lg">🇰🇷</span>
+        <div class="nat-lg">South Korea</div>
+        <div class="beer-lg">OB Premier</div>
+      </div>
+      <div class="scoreline"><span class="pts">28 <small>pts</small></span><span class="verdict elim">Out · 4th</span></div>
+      <div class="desc"><span class="style">German Pilsner · 5.2%</span>
+        A German-style pilsner from <b>Oriental Brewery</b> (OB), the oldest of Korea's big-three
+        brewers (founded 1952). Read as sweet and honeyed — divisive at the table.</div>
+      <div class="qlabel">Tasting notes</div>
+      <div class="quotes">
+        <span class="quote">sweet</span>
+        <span class="quote">bubbles</span>
+        <span class="quote">honey</span>
+        <span class="quote">floral honey, slight lactose, watery</span>
+        <span class="quote">would love it as a michelada</span>
+      </div>
+      <a class="readmore" href="https://www.beeradvocate.com/beer/profile/874/195679/" target="_blank" rel="noopener">Read more →</a>
+    </div>
+
+    <!-- Portugal - eliminated 4th -->
+    <div class="beerc">
+      <div class="bc-top">
+        <span class="flag-lg">🇵🇹</span>
+        <div class="nat-lg">Portugal</div>
+        <div class="beer-lg">Republica La Tuya</div>
+      </div>
+      <div class="scoreline"><span class="pts">26 <small>pts</small></span><span class="verdict elim">Out · 4th</span></div>
+      <div class="desc"><span class="style">Light Lager · 3.5%</span>
+        An ultra-light lager from <b>Font Salem</b>, brewed in Portugal and marketed as a modern,
+        low-density "urban beer." The lightest pour of the night — and the lowest score.</div>
+      <div class="qlabel">Tasting notes</div>
+      <div class="quotes">
+        <span class="quote">mild</span>
+        <span class="quote">eh</span>
+        <span class="quote">bubbles!</span>
+        <span class="quote">must be cold cold cold</span>
+        <span class="quote">weak</span>
+      </div>
+      <a class="readmore" href="https://www.beeradvocate.com/beer/profile/15098/686413/" target="_blank" rel="noopener">Read more →</a>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  World Cup of Beer 2026 · results so far, through Groups A &amp; B (tasted 14 Jun 2026).
+  Scores and quotes transcribed verbatim from the judges' score cards
+  (<code>source/world-cup-of-beer.xlsx</code> + photo cards).
+  Two more groups to pour — bracket fills as the lagers land.
+</footer>
+
+</body>
+</html>
