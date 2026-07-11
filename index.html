@@ -132,16 +132,33 @@
   /* ---------- bracket ---------- */
   .bracket-wrap { overflow-x: auto; padding-bottom: 8px; }
   .bracket {
-    display: flex; gap: 26px; min-width: 760px; align-items: stretch;
-    padding: 6px 2px;
+    display: flex; gap: 56px; min-width: 820px; align-items: stretch;
+    padding: 6px 30px 6px 2px;
   }
-  .round { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 14px; }
+  .round { display: flex; flex-direction: column; flex: 1; }
   .round-label { text-align: center; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.8px; color: var(--muted); margin-bottom: 4px; }
+    letter-spacing: 0.8px; color: var(--muted); margin-bottom: 12px; }
+  .round-body { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
   .tie {
-    background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+    position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 11px;
     box-shadow: 0 2px 8px rgba(20,24,28,0.05); overflow: hidden;
   }
+  .tie::after {
+    content: ""; position: absolute; top: 50%; left: 100%; width: 28px; height: 0;
+    border-top: 2px solid var(--line);
+  }
+  .round.round-final .tie::after { content: none; }
+  .connector {
+    position: absolute; right: -28px; width: 28px;
+    border-top: 2px solid var(--line); border-right: 2px solid var(--line); border-bottom: 2px solid var(--line);
+  }
+  .connector::after {
+    content: ""; position: absolute; top: 50%; left: 100%; width: 28px; height: 0;
+    border-top: 2px solid var(--line);
+  }
+  .connector.qf-1 { top: 12.5%; height: 25%; }
+  .connector.qf-2 { top: 62.5%; height: 25%; }
+  .connector.sf-1 { top: 25%; height: 50%; }
   .tie .slot {
     display: flex; align-items: center; gap: 8px; padding: 9px 11px; font-size: 0.86rem;
     border-bottom: 1px solid #f1ede3;
@@ -492,44 +509,53 @@
         <!-- Quarterfinals -->
         <div class="round">
           <div class="round-label">Quarterfinals</div>
-          <div class="tie">
-            <div class="slot known"><span class="seed">A1</span><span class="flag">🇧🇪</span><span class="nm">Belgium</span></div>
-            <div class="slot known"><span class="seed">B2</span><span class="flag">🇪🇸</span><span class="nm">Spain</span></div>
-          </div>
-          <div class="tie">
-            <div class="slot known"><span class="seed">C1</span><span class="flag">🇲🇽</span><span class="nm">Mexico</span></div>
-            <div class="slot known"><span class="seed">D2</span><span class="flag">🇨🇦</span><span class="nm">Canada</span></div>
-          </div>
-          <div class="tie">
-            <div class="slot known"><span class="seed">B1</span><span class="flag">🇦🇹</span><span class="nm">Austria</span></div>
-            <div class="slot known"><span class="seed">A2</span><span class="flag">🇹🇷</span><span class="nm">Turkey</span></div>
-          </div>
-          <div class="tie">
-            <div class="slot known"><span class="seed">D1</span><span class="flag">🇯🇵</span><span class="nm">Japan</span></div>
-            <div class="slot known"><span class="seed">C2</span><span class="flag">🇨🇴</span><span class="nm">Colombia</span></div>
+          <div class="round-body">
+            <div class="tie">
+              <div class="slot known"><span class="seed">A1</span><span class="flag">🇧🇪</span><span class="nm">Belgium</span></div>
+              <div class="slot known"><span class="seed">B2</span><span class="flag">🇪🇸</span><span class="nm">Spain</span></div>
+            </div>
+            <div class="tie">
+              <div class="slot known"><span class="seed">C1</span><span class="flag">🇲🇽</span><span class="nm">Mexico</span></div>
+              <div class="slot known"><span class="seed">D2</span><span class="flag">🇨🇦</span><span class="nm">Canada</span></div>
+            </div>
+            <div class="tie">
+              <div class="slot known"><span class="seed">B1</span><span class="flag">🇦🇹</span><span class="nm">Austria</span></div>
+              <div class="slot known"><span class="seed">A2</span><span class="flag">🇹🇷</span><span class="nm">Turkey</span></div>
+            </div>
+            <div class="tie">
+              <div class="slot known"><span class="seed">D1</span><span class="flag">🇯🇵</span><span class="nm">Japan</span></div>
+              <div class="slot known"><span class="seed">C2</span><span class="flag">🇨🇴</span><span class="nm">Colombia</span></div>
+            </div>
+            <div class="connector qf-1"></div>
+            <div class="connector qf-2"></div>
           </div>
         </div>
 
         <!-- Semifinals -->
         <div class="round">
           <div class="round-label">Semifinals</div>
-          <div class="tie">
-            <div class="slot tbd"><span class="seed">QF1</span><span class="nm">TBD</span></div>
-            <div class="slot tbd"><span class="seed">QF2</span><span class="nm">TBD</span></div>
-          </div>
-          <div class="tie">
-            <div class="slot tbd"><span class="seed">QF3</span><span class="nm">TBD</span></div>
-            <div class="slot tbd"><span class="seed">QF4</span><span class="nm">TBD</span></div>
+          <div class="round-body">
+            <div class="tie">
+              <div class="slot tbd"><span class="seed">QF1</span><span class="nm">TBD</span></div>
+              <div class="slot tbd"><span class="seed">QF2</span><span class="nm">TBD</span></div>
+            </div>
+            <div class="tie">
+              <div class="slot tbd"><span class="seed">QF3</span><span class="nm">TBD</span></div>
+              <div class="slot tbd"><span class="seed">QF4</span><span class="nm">TBD</span></div>
+            </div>
+            <div class="connector sf-1"></div>
           </div>
         </div>
 
         <!-- Final -->
-        <div class="round">
+        <div class="round round-final">
           <div class="round-label">Final</div>
-          <div class="tie final-tie">
-            <div class="slot tbd"><span class="seed">SF1</span><span class="nm">TBD</span></div>
-            <div class="slot tbd"><span class="seed">SF2</span><span class="nm">TBD</span></div>
-            <div class="champ"><span class="cup">🏆</span>Champion beer</div>
+          <div class="round-body">
+            <div class="tie final-tie">
+              <div class="slot tbd"><span class="seed">SF1</span><span class="nm">TBD</span></div>
+              <div class="slot tbd"><span class="seed">SF2</span><span class="nm">TBD</span></div>
+              <div class="champ"><span class="cup">🏆</span>Champion beer</div>
+            </div>
           </div>
         </div>
 
@@ -740,12 +766,11 @@
         overtaken Bud Light in 2023. Ran away with Group C, the highest score of the round.</div>
       <div class="qlabel">Tasting notes</div>
       <div class="quotes">
-        <span class="quote">saline, apple. Good bubbles. I'm refreshed.</span>
-        <span class="quote">dud, flat</span>
-        <span class="quote">tastes better than it smells. Hydrating</span>
+        <span class="quote">saline</span>
+        <span class="quote">I'm refreshed.</span>
+        <span class="quote">dud</span>
         <span class="quote">skunk</span>
-        <span class="quote">good amount of bitterness</span>
-        <span class="quote">watery</span>
+        <span class="quote">tastes better than it smells.</span>
       </div>
       <a class="readmore" href="https://en.wikipedia.org/wiki/Modelo_Especial" target="_blank" rel="noopener">Read more →</a>
     </div>
@@ -764,11 +789,11 @@
         "dry beer" category. Tied Mexico for the round's top score.</div>
       <div class="qlabel">Tasting notes</div>
       <div class="quotes">
-        <span class="quote">rich. luxurious. I would have poutine with this.</span>
-        <span class="quote">good hot day vibe</span>
-        <span class="quote">Grainy and dry, like a bowl of rice</span>
-        <span class="quote">Tastes like a dive bar carpet. only at night.</span>
-        <span class="quote">A lil spicy. Eh.</span>
+        <span class="quote">luxurious.</span>
+        <span class="quote">I would have poutine with this.</span>
+        <span class="quote">good hot day vibe.</span>
+        <span class="quote">Grainy and dry, like a bowl of rice.</span>
+        <span class="quote">Tastes like a dive bar carpet.</span>
       </div>
       <a class="readmore" href="https://en.wikipedia.org/wiki/Asahi_Breweries" target="_blank" rel="noopener">Read more →</a>
     </div>
@@ -787,12 +812,11 @@
         InBev-owned). Comfortably through as runner-up.</div>
       <div class="qlabel">Tasting notes</div>
       <div class="quotes">
-        <span class="quote">green and slightly floral, a bit too dry</span>
+        <span class="quote">green and slightly floral</span>
         <span class="quote">more pilsy</span>
-        <span class="quote">quaffable</span>
+        <span class="quote">quaffable.</span>
         <span class="quote">beach water vibes</span>
-        <span class="quote">more citrus, but not actual citrus. This would suck if not ice cold</span>
-        <span class="quote">not so refreshing</span>
+        <span class="quote">more citrus, but not actual citrus</span>
       </div>
       <a class="readmore" href="https://en.wikipedia.org/wiki/Bavaria_S.A." target="_blank" rel="noopener">Read more →</a>
     </div>
@@ -811,10 +835,11 @@
         through as runner-up.</div>
       <div class="qlabel">Tasting notes</div>
       <div class="quotes">
-        <span class="quote">limited, good ratio, best of all.</span>
+        <span class="quote">limited flavor</span>
+        <span class="quote">good ratio</span>
+        <span class="quote">best of all.</span>
         <span class="quote">mouse!</span>
         <span class="quote">Is this shit Australian?</span>
-        <span class="quote">It's cold.</span>
       </div>
       <a class="readmore" href="https://en.wikipedia.org/wiki/Moosehead_Breweries" target="_blank" rel="noopener">Read more →</a>
     </div>
@@ -833,11 +858,11 @@
         Heineken-brewed). Close, but out.</div>
       <div class="qlabel">Tasting notes</div>
       <div class="quotes">
-        <span class="quote">A little tiny; fizz juice; ratio is okay; quite refresh</span>
-        <span class="quote">Crispy. Drankable.</span>
+        <span class="quote">A little tiny</span>
+        <span class="quote">Crispy.</span>
         <span class="quote">Extremely refreshing.</span>
-        <span class="quote">Fuggetahboutit; FIZZFIZZFIZZFIZZFIZZFIZZFIZ; would bring to a summer party.</span>
-        <span class="quote">Smooth?</span>
+        <span class="quote">FIZZFIZZFIZZFIZZFIZZFIZZFIZ</span>
+        <span class="quote">would bring to a summer party.</span>
       </div>
       <a class="readmore" href="https://en.wikipedia.org/wiki/Foster%27s_Group" target="_blank" rel="noopener">Read more →</a>
     </div>
@@ -855,11 +880,11 @@
         Beer Cup gold medalist. Split opinion sharply — great with some, "skunk" with others.</div>
       <div class="qlabel">Tasting notes</div>
       <div class="quotes">
-        <span class="quote">slightly sweet, like a second brew of a tea bag, almost like a seltzer</span>
+        <span class="quote">like a second brew of a tea bag, almost like a seltzer</span>
         <span class="quote">a lip smacker</span>
-        <span class="quote">get it down your neck</span>
         <span class="quote">skunk</span>
-        <span class="quote">the nothing of beer. Did you serve me corona? You could sink a lot of these.</span>
+        <span class="quote">Did you serve me corona?</span>
+        <span class="quote">the nothing of beer.</span>
       </div>
       <a class="readmore" href="https://en.wikipedia.org/wiki/Prestige_(beer)" target="_blank" rel="noopener">Read more →</a>
     </div>
@@ -877,11 +902,11 @@
         Buenos Aires Province; now AB InBev-owned. Last out of Group C.</div>
       <div class="qlabel">Tasting notes</div>
       <div class="quotes">
-        <span class="quote">bitter, astringent, mouthy</span>
         <span class="quote">lip smacking</span>
+        <span class="quote">astringent</span>
         <span class="quote">Couldn't do more than three.</span>
         <span class="quote">bitter gas</span>
-        <span class="quote">Easy going. No bitter aftertaste.</span>
+        <span class="quote">No bitter aftertaste.</span>
       </div>
       <a class="readmore" href="https://en.wikipedia.org/wiki/Quilmes_(beer)" target="_blank" rel="noopener">Read more →</a>
     </div>
@@ -899,10 +924,11 @@
         bottle neck started in 1882. Lowest score of the whole group stage.</div>
       <div class="qlabel">Tasting notes</div>
       <div class="quotes">
-        <span class="quote">quite poor, lame, putrid.</span>
+        <span class="quote">putrid.</span>
         <span class="quote">That's a beery beer.</span>
-        <span class="quote">Good breakfast beer. Give me some beef hash.</span>
-        <span class="quote">Do love the Fizzy! Headache Juice. you could pound this.</span>
+        <span class="quote">Give me some beef hash.</span>
+        <span class="quote">Headache Juice.</span>
+        <span class="quote">you could pound this.</span>
       </div>
       <a class="readmore" href="https://en.wikipedia.org/wiki/Pabst_Blue_Ribbon" target="_blank" rel="noopener">Read more →</a>
     </div>
